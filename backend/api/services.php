@@ -1,0 +1,12 @@
+<?php
+include '../config.php';
+header('Content-Type: application/json');
+
+$data = [];
+$q = mysqli_query($conn,"SELECT * FROM service WHERE status=1");
+
+while($row = mysqli_fetch_assoc($q)){
+    $data[] = $row;
+}
+
+echo json_encode($data);
